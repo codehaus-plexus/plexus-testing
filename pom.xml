@@ -52,6 +52,18 @@
       <artifactId>org.eclipse.sisu.plexus</artifactId>
       <version>1.1.2</version>
     </dependency>
+    <!-- Sisu Plexus reads the XML classes that plexus-utils 3.x contained. A project that uses
+         plexus-utils 4.x no longer has them, so supply both here as a matching pair. -->
+    <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-utils</artifactId>
+      <version>4.2.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-xml</artifactId>
+      <version>3.1.1</version>
+    </dependency>
     <dependency>
       <groupId>com.google.inject</groupId>
       <artifactId>guice</artifactId>
