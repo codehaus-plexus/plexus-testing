@@ -82,9 +82,10 @@ public class PlexusExtension implements BeforeEachCallback, AfterEachCallback {
     public void beforeEach(ExtensionContext context) throws Exception {
         setTestBasedir(getDefaultBasedir(), context);
 
-        context.getRequiredTestInstances().getAllInstances().forEach(testInstance -> ((DefaultPlexusContainer)
-                        getContainer(context))
-                .addPlexusInjector(Collections.emptyList(), binder -> binder.requestInjection(testInstance)));
+        context.getRequiredTestInstances()
+                .getAllInstances()
+                .forEach(testInstance -> ((DefaultPlexusContainer) getContainer(context))
+                        .addPlexusInjector(Collections.emptyList(), binder -> binder.requestInjection(testInstance)));
     }
 
     private PlexusContainer setupContainer(ExtensionContext context) {
