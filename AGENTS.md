@@ -9,6 +9,9 @@ by this repository's own tests.
 
 ## Build and test
 
+For extension changes, exercise a test that uses the extension and verify that the next test gets
+the expected container state.
+
 - CI calls the shared `codehaus-plexus/.github` `maven.yml@master` workflow, which runs
   `mvn verify javadoc:javadoc` on JDK 8, 21 and 25 and on Linux, Windows and macOS. This
   repository's `.github/workflows/maven.yml` has no deploy job, so master does not publish
@@ -24,8 +27,7 @@ by this repository's own tests.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - Behaviour of `@PlexusTest`, `PlexusExtension` or `PlexusTestConfiguration` (container setup,
   base directory, configuration lookup): their Javadoc, the matching section of
@@ -33,5 +35,5 @@ pull request. A refactor with no visible effect needs none.
 - `src/site/markdown/index.md` is the only page, listed as Introduction in `src/site/site.xml`
   together with the Javadoc; add a menu item there when adding a page.
 - The Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 
