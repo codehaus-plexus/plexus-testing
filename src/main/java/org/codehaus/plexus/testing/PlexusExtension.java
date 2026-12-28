@@ -103,9 +103,7 @@ public class PlexusExtension implements BeforeEachCallback, AfterEachCallback {
         plexusContext.put("basedir", getTestBasedir(context));
         customizeContext(plexusContext);
 
-        boolean hasPlexusHome = plexusContext.contains("plexus.home");
-
-        if (!hasPlexusHome) {
+        if (!plexusContext.contains("plexus.home")) {
             File f = new File(getTestBasedir(context), "target/plexus-home");
 
             if (!f.isDirectory()) {
@@ -124,12 +122,7 @@ public class PlexusExtension implements BeforeEachCallback, AfterEachCallback {
         ContainerConfiguration containerConfiguration =
                 new DefaultContainerConfiguration().setName("test").setContext(plexusContext.getContextData());
 
-        if (config != null) {
-            containerConfiguration.setContainerConfiguration(config);
-        } else {
-            String resource = getConfigurationName(context);
-            containerConfiguration.setContainerConfiguration(resource);
-        }
+        containerConfiguration.setContainerConfiguration(config != null ? config : getConfigurationName(context));
 
         customizeContainerConfiguration(containerConfiguration);
         testInstanceCustomizeContainerConfiguration(containerConfiguration, context);
